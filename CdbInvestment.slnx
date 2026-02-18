@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CdbInvestment.Api/CdbInvestment.Api.csproj" />
+  <Project Path="CdbInvestment.Domain/CdbInvestment.Domain.csproj" />
+  <Project Path="CdbInvestment.Tests/CdbInvestment.Tests.csproj" />
+</Solution>

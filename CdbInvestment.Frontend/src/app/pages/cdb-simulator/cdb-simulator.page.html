@@ -1,0 +1,34 @@
+<main class="container">
+  <section class="card">
+    <h1>Simulador CDB</h1>
+    <form [formGroup]="form" (ngSubmit)="calculate()">
+      <label for="initialValue">Valor inicial</label>
+      <input id="initialValue" type="number" step="0.01" formControlName="initialValue" />
+      @if (form.controls.initialValue.invalid && form.controls.initialValue.touched) {
+        <small>Informe um valor maior que zero.</small>
+      }
+
+      <label for="months">Prazo (meses)</label>
+      <input id="months" type="number" formControlName="months" />
+      @if (form.controls.months.invalid && form.controls.months.touched) {
+        <small>Informe um prazo maior que 1 mes.</small>
+      }
+
+      <button type="submit" [disabled]="isLoading">Calcular</button>
+    </form>
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    @if (result) {
+      <section class="result">
+        <h2>Resultado</h2>
+        <p>Bruto: {{ result.grossValue | currency: 'BRL' }}</p>
+        <p>Liquido: {{ result.netValue | currency: 'BRL' }}</p>
+        <p>Imposto: {{ result.taxValue | currency: 'BRL' }}</p>
+        <p>Aliquota: {{ result.taxRate | percent }}</p>
+      </section>
+    }
+  </section>
+</main>
